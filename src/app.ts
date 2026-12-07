@@ -3,6 +3,10 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import healthRoutes from "./routes/health.routes";
+import projectsRoutes from "./routes/projects.routes";
+import experienceRoutes from "./routes/experience.routes";
+import notesRoutes from "./routes/notes.routes";
+import contactRoutes from "./routes/contact.routes";
 import { errorHandler } from "./middleware/error";
 
 const app = express();
@@ -20,8 +24,12 @@ app.use(
 app.use(express.json());
 app.use(cookieParser());
 
-// 3. Base health-check route (feature routes will be added step-by-step)
+// 3. API Routes
 app.use("/api/health", healthRoutes);
+app.use("/api/projects", projectsRoutes);
+app.use("/api/experience", experienceRoutes);
+app.use("/api/notes", notesRoutes);
+app.use("/api/contact", contactRoutes);
 
 // 4. Centralized error handler (must stay last)
 app.use(errorHandler);
