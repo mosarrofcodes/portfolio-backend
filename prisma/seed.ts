@@ -6,9 +6,23 @@ const prisma = new PrismaClient();
 
 const REAL_PROJECTS = [
   {
+    slug: "eduapplify",
+    title: "EduApplify",
+    subtitle: "Multi-Tenant Admissions SaaS Platform · Ruieon Technology",
+    description:
+      "Flagship product at Ruieon Technology — unifies student records from passports & transcripts with automated document extraction, Word/Excel pack generation, university portal autofill, bilingual EN/中文 support, and real-time multi-partner workspaces.",
+    architecture:
+      "Next.js App Router (RSC + i18n + CSP Nonce) -> REST API & WebSockets (wss://api.eduapplify.com) -> AWS S3 Storage & Cloudflare Edge",
+    impact: "Flagship SaaS @ Ruieon · Live in Production",
+    stack: ["Next.js", "TypeScript", "WebSockets", "AWS S3", "Cloudflare", "i18n"],
+    githubUrl: "https://ruieon.com",
+    liveUrl: "https://eduapplify.com/en",
+    sortOrder: 1,
+  },
+  {
     slug: "lumacam",
     title: "LumaCam",
-    subtitle: "18-Module Native Android Camera & Computational Imaging App",
+    subtitle: "18-Module Native Android Camera & Imaging App",
     description:
       "100% on-device native Android camera app with DSLR manual RAW/DNG controls, Night/HDR/Portrait computational pipelines, 4K GPU video recording, 3D LUTs, and built-in photo/video editors.",
     architecture:
@@ -17,7 +31,7 @@ const REAL_PROJECTS = [
     stack: ["Kotlin", "Jetpack Compose", "Camera2", "OpenGL ES 3.0", "OpenCV", "MediaPipe"],
     githubUrl: "https://github.com/mosarrofcodes/LumaCam",
     liveUrl: "https://github.com/mosarrofcodes/LumaCam/releases/latest",
-    sortOrder: 1,
+    sortOrder: 2,
   },
   {
     slug: "clickcart-ecommerce",
@@ -31,7 +45,7 @@ const REAL_PROJECTS = [
     stack: ["Next.js", "TypeScript", "Prisma", "NextAuth", "Zustand", "Zod"],
     githubUrl: "https://github.com/mosarrofcodes/clickcart-ecommerce",
     liveUrl: "https://www.clickcarts.me/",
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     slug: "resumepilot",
@@ -45,11 +59,11 @@ const REAL_PROJECTS = [
     stack: ["React", "Electron", "Express.js", "MySQL", "JWT", "Tailwind CSS"],
     githubUrl: "https://github.com/mosarrofcodes/ResumePilotMaker-Frontend",
     liveUrl: "https://github.com/mosarrofcodes/ResumePilotMaker-backend",
-    sortOrder: 3,
+    sortOrder: 4,
   },
   {
     slug: "fullstack-cse-portfolio",
-    title: "CSE Portfolio Platform",
+    title: "Full-Stack Portfolio Platform",
     subtitle: "Decoupled Next.js + Express + PostgreSQL System",
     description:
       "Custom full-stack developer portfolio featuring a separate Express 5 REST API, Prisma ORM on Neon PostgreSQL, Zod validation, JWT HttpOnly cookie admin CRUD, and a Ctrl+K command bar.",
@@ -59,40 +73,34 @@ const REAL_PROJECTS = [
     stack: ["Next.js", "Express.js", "PostgreSQL", "Prisma", "Framer Motion"],
     githubUrl: "https://github.com/mosarrofcodes/portfolio-backend",
     liveUrl: "https://github.com/mosarrofcodes/portfolio-frontend",
-    sortOrder: 4,
-  },
-  {
-    slug: "fedxai-ids",
-    title: "FedXAI-IDS",
-    subtitle: "Federated Explainable AI Intrusion Detection System",
-    description:
-      "Privacy-preserving IoT Intrusion Detection research combining CNN-LSTM deep learning, Secure Aggregation (SecAgg), and SHAP explainability on the CICIoT2023 dataset.",
-    architecture:
-      "CICIoT2023 Dataset -> Federated Clients (CNN-LSTM) -> Secure Aggregation -> SHAP Feature Explainability",
-    impact: "CICIoT2023 · CNN-LSTM + SHAP",
-    stack: ["Python", "CNN-LSTM", "Federated Learning", "SHAP", "Cyber Security"],
-    githubUrl: "https://github.com/mosarrofcodes/encryption_test",
-    liveUrl: null,
     sortOrder: 5,
   },
 ];
 
 const REAL_EXPERIENCE = [
   {
-    org: "Full-Stack Web, Desktop & Android Engineering",
-    role: "Independent Software Engineer · Dhaka, Bangladesh",
+    org: "Ruieon Technology (ruieon.com)",
+    role: "Software Engineer · EduApplify · Dhaka, Bangladesh",
     description:
-      "Built 5 end-to-end systems spanning Next.js + Prisma e-commerce (ClickCart), React + Electron + Express/MySQL desktop apps (ResumePilot), decoupled PostgreSQL APIs, and an 18-module Kotlin/OpenGL native Android camera app (LumaCam).",
-    dateRange: "2024 — Present",
+      "Engineering EduApplify (eduapplify.com), Ruieon Technology's flagship multi-tenant university admissions SaaS platform—building scalable Next.js App Router interfaces, real-time partner sync via REST APIs & WebSockets, AWS S3 document workflows, and bilingual EN/中文 experiences.",
+    dateRange: "Present",
     sortOrder: 1,
   },
   {
-    org: "Hajee Mohammad Danesh Science and Technology University (HSTU)",
-    role: "B.Sc. in Computer Science & Engineering (CSE)",
+    org: "Independent Software Projects",
+    role: "Full-Stack Web, Desktop & Native Android Developer",
     description:
-      "Studying core CS fundamentals (Data Structures & Algorithms, DBMS, Operating Systems, Computer Networks) and researching privacy-preserving Federated Explainable AI Intrusion Detection Systems (FedXAI-IDS).",
-    dateRange: "CSE Undergraduate",
+      "Designed and shipped LumaCam (18-module Kotlin/OpenGL native Android camera app), ClickCart (Next.js + Prisma e-commerce platform), and ResumePilot (React + Electron + Express/MySQL desktop suite).",
+    dateRange: "2024 — Present",
     sortOrder: 2,
+  },
+  {
+    org: "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+    role: "B.Sc. in Computer Science & Engineering",
+    description:
+      "Core software engineering foundation in Data Structures & Algorithms, Database Management Systems (DBMS), Operating Systems, Computer Networks, and System Design.",
+    dateRange: "B.Sc. Undergraduate",
+    sortOrder: 3,
   },
 ];
 
@@ -107,12 +115,12 @@ const REAL_NOTES = [
     readTime: "5 min read",
   },
   {
-    slug: "federated-xai-intrusion-detection",
-    title: "Combining Federated Learning, CNN-LSTM & SHAP for IoT Security",
+    slug: "realtime-saas-nextjs-websockets-s3",
+    title: "Architecting Multi-Tenant SaaS: Next.js, WebSockets & AWS S3",
     excerpt:
-      "Why Secure Aggregation keeps client data private while SHAP explains which network features triggered an intrusion alert.",
+      "Patterns for combining Next.js App Router, real-time WebSocket updates, strict CSP security, and cloud document pipelines.",
     content:
-      "Traditional centralized IDS models require collecting raw network traffic in one place. Using Federated Learning with Secure Aggregation lets IoT nodes train a shared CNN-LSTM model without sharing raw traffic, while SHAP feature importance reveals why attacks in CICIoT2023 were flagged.",
+      "Modern B2B SaaS workspaces need instant state synchronization across teams and partners. Pairing Next.js App Router with dedicated REST + WebSocket APIs, strict nonce-based CSP headers, and AWS S3 object storage keeps multi-tenant document workflows fast, scalable, and secure.",
     readTime: "6 min read",
   },
   {
@@ -141,10 +149,12 @@ async function main() {
     },
   });
 
-  // Remove outdated rows & upsert all 5 sharp real projects
+  // Remove old rows & upsert all 5 software engineering products (EduApplify #1)
   await prisma.project.deleteMany({
     where: {
-      slug: { in: ["pulseapi", "devtrack", "querylens", "flutter-notes-app"] },
+      slug: {
+        in: ["pulseapi", "devtrack", "querylens", "flutter-notes-app", "fedxai-ids"],
+      },
     },
   });
 
@@ -159,6 +169,10 @@ async function main() {
   await prisma.experience.deleteMany();
   await prisma.experience.createMany({ data: REAL_EXPERIENCE });
 
+  await prisma.note.deleteMany({
+    where: { slug: "federated-xai-intrusion-detection" },
+  });
+
   for (const note of REAL_NOTES) {
     await prisma.note.upsert({
       where: { slug: note.slug },
@@ -167,7 +181,7 @@ async function main() {
     });
   }
 
-  console.log("Seeded 5 sharp real projects + HSTU experience into Neon PostgreSQL.");
+  console.log("Seeded Ruieon Technology / EduApplify + Software & Android projects into Neon PostgreSQL.");
 }
 
 main()
